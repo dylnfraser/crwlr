@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Understanding Local-First Rust CLIs</title>
+  <meta name="description" content="A deep dive into building fast, deterministic web scrapers in Rust." />
+  <style>
+    body { font-family: sans-serif; }
+  </style>
+  <script>
+    console.log("analytics loaded");
+  </script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/docs/getting-started">Docs</a>
+      <a href="/empty-link">   </a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h1>Understanding Local-First Rust CLIs</h1>
+      <p>Building a local-first web-to-Markdown CLI requires careful attention to HTML extraction, URL resolution, and deterministic Markdown formatting. This article explains the key architectural choices that keep the tool fast and predictable.</p>
+      <p>First, relative links like <a href="../guide/intro.html">the introduction guide</a> and images like <img src="/images/diagram.png" alt="Architecture Diagram" /> must be resolved against the final URL after HTTP redirects before any DOM pruning occurs.</p>
+      <p>Second, non-content elements such as scripts, styles, iframes, and inline SVG icons should be stripped cleanly so they never pollute the Markdown output.</p>
+      <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" /></svg>
+      <iframe src="https://ads.example.com/banner"></iframe>
+      <noscript>Please enable JavaScript for comments.</noscript>
+      <h2>Example Code</h2>
+      <p>Here is a small Rust snippet showing async scraping:</p>
+      <pre><code class="language-rust">fn main() {
+    println!("hello crwlr");
+}</code></pre>
+      <p>Finally, collapsing excessive blank lines ensures clean diffs when storing scraped documentation in version control.</p>
+    </article>
+  </main>
+  <footer>
+    <p>Copyright 2026 Example Corp</p>
+  </footer>
+</body>
+</html>

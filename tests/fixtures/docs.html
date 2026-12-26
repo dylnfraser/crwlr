@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>API Reference — crwlr</title>
+  <meta name="description" content="CLI flags and API reference documentation." />
+</head>
+<body>
+  <aside class="sidebar">
+    <ul>
+      <li><a href="/docs/install">Install</a></li>
+      <li><a href="/docs/api">API</a></li>
+    </ul>
+  </aside>
+  <section id="content">
+    <h1>API Reference</h1>
+    <p>Use the <code>scrape</code> command for single pages.</p>
+    <pre><code class="lang-bash">crwlr scrape https://example.com --frontmatter</code></pre>
+    <table>
+      <thead>
+        <tr>
+          <th>Flag</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>--depth</code></td>
+          <td>3</td>
+          <td>Maximum crawl depth</td>
+        </tr>
+        <tr>
+          <td><code>--limit</code></td>
+          <td>100</td>
+          <td>Maximum pages to crawl</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>See <a href="advanced.html">Advanced Usage</a> for more details.</p>
+  </section>
+</body>
+</html>
